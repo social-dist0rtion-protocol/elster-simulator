@@ -1,3 +1,11 @@
+# Elster Simulator
+
+Part of the dist0rtion simulator suite:
+
+- Apple Support Simulator: [live](https://social-dist0rtion-protocol.github.io/apple-support-simulator/) · [repo](https://github.com/social-dist0rtion-protocol/apple-support-simulator)
+- **Elster Simulator**: [live](https://social-dist0rtion-protocol.github.io/elster-simulator/) · [repo](https://github.com/social-dist0rtion-protocol/elster-simulator) *(this one)*
+- Bürgeramt Simulator: [live](https://bs.dist0rtion.com/) · [repo](https://github.com/social-dist0rtion-protocol/burgeramt-simulator)
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
