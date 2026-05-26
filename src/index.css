@@ -1,0 +1,831 @@
+/* ELSTER Simulator - mimicking the German tax portal aesthetic */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+  font-size: 13px;
+  color: #333;
+  background: #ffffff;
+  line-height: 1.4;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: #1a6db5;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ------------------ Header ------------------ */
+.app-header {
+  background: #ffffff;
+  border-bottom: 1px solid #ccc;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-header .brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.app-header .brand .logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: bold;
+  color: #5a8a1a;
+  letter-spacing: 1px;
+}
+
+.app-header .brand .subtitle {
+  font-size: 12px;
+  color: #777;
+  font-style: italic;
+}
+
+.app-header .header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 12px;
+}
+
+.app-header .logout-timer {
+  color: #666;
+}
+
+.app-header .logout-timer .countdown {
+  color: #b03030;
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+}
+
+.app-header .help-link {
+  color: #1a6db5;
+  cursor: pointer;
+}
+
+/* ------------------ Sub-nav bar ------------------ */
+.sub-nav {
+  background: #f0f0f0;
+  border-bottom: 1px solid #ccc;
+  padding: 6px 24px;
+  font-size: 11px;
+  color: #555;
+  display: flex;
+  gap: 16px;
+}
+
+.sub-nav a {
+  color: #555;
+}
+
+/* ------------------ Layout ------------------ */
+.form-layout {
+  display: flex;
+  flex: 1;
+  background: #fafafa;
+}
+
+.sidebar {
+  width: 280px;
+  background: #ffffff;
+  border-right: 1px solid #ccc;
+  padding: 16px 0;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.sidebar h3 {
+  font-size: 12px;
+  font-weight: bold;
+  margin: 0 0 8px 16px;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: section;
+}
+
+.sidebar li {
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid #eee;
+}
+
+.sidebar li:last-child {
+  border-bottom: 1px solid #eee;
+}
+
+.sidebar li button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 8px 16px 8px 38px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  color: #333;
+  display: block;
+  position: relative;
+}
+
+.sidebar li button:hover {
+  background: #f5f5f5;
+}
+
+.sidebar li.active button {
+  background: #e8f0d8;
+  border-left: 3px solid #7fa324;
+  padding-left: 35px;
+  font-weight: bold;
+}
+
+.sidebar li .num {
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  color: #888;
+  font-size: 11px;
+  width: 20px;
+}
+
+.sidebar li .check {
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  color: #5a8a1a;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.main-pane {
+  flex: 1;
+  padding: 24px 32px;
+  background: #fafafa;
+  min-width: 0;
+}
+
+/* ------------------ Page titles ------------------ */
+.page-title {
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  font-weight: normal;
+  color: #222;
+  margin: 0 0 6px 0;
+  padding: 0;
+}
+
+.page-subtitle {
+  font-size: 12px;
+  color: #666;
+  margin: 0 0 24px 0;
+}
+
+/* ------------------ Section blocks ------------------ */
+.section-block {
+  background: #ffffff;
+  border: 1px solid #d8d8d8;
+  margin-bottom: 18px;
+}
+
+.section-block-title {
+  background: #ffffff;
+  padding: 10px 14px 6px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #222;
+  border-bottom: 2px solid #7fa324;
+}
+
+.section-block-body {
+  padding: 0;
+}
+
+/* ------------------ Form rows ------------------ */
+.row {
+  display: flex;
+  background: #eef0f2;
+  border-bottom: 1px solid #e0e2e4;
+  align-items: flex-start;
+  padding: 0;
+  min-height: 38px;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row.alt {
+  background: #f7f8f9;
+}
+
+.row .row-num {
+  flex: 0 0 36px;
+  padding: 10px 0 8px 12px;
+  font-size: 11px;
+  color: #888;
+  font-family: "Courier New", monospace;
+}
+
+.row .row-label {
+  flex: 0 0 320px;
+  padding: 8px 12px 8px 4px;
+  font-size: 12px;
+  color: #333;
+  line-height: 1.4;
+}
+
+.row .row-input {
+  flex: 1;
+  padding: 6px 12px 6px 6px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.row .row-input.col {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.row.checkbox-row {
+  align-items: flex-start;
+}
+
+.row.checkbox-row .row-input {
+  padding-top: 10px;
+}
+
+.row.full {
+  flex-wrap: wrap;
+}
+
+.row.full .row-label {
+  flex: 1 1 100%;
+  padding-bottom: 0;
+}
+
+.row.full .row-input {
+  flex: 1 1 100%;
+  padding-top: 4px;
+}
+
+/* ------------------ Inputs ------------------ */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="url"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  padding: 4px 6px;
+  border: 1px solid #a0a0a0;
+  background: #ffffff;
+  color: #222;
+  border-radius: 0;
+  min-height: 24px;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  outline: 1px solid #7fa324;
+  border-color: #7fa324;
+}
+
+select {
+  background: #ffffff;
+  cursor: pointer;
+  min-width: 180px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 60px;
+  width: 100%;
+  max-width: 520px;
+}
+
+input.short { width: 80px; }
+input.medium { width: 160px; }
+input.long { width: 280px; }
+input.xlong { width: 380px; }
+
+input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+}
+
+.checkbox-label {
+  font-size: 12px;
+  color: #333;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ------------------ Help bubble ------------------ */
+.help-bubble {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1a6db5;
+  color: white;
+  text-align: center;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: bold;
+  margin-left: 4px;
+  cursor: help;
+  font-family: Arial, sans-serif;
+}
+
+/* ------------------ Buttons ------------------ */
+.btn {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  padding: 7px 18px;
+  border: 1px solid #1a6db5;
+  background: #1a6db5;
+  color: white;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.btn:hover {
+  background: #155a99;
+}
+
+.btn.secondary {
+  background: white;
+  color: #1a6db5;
+  border: 1px solid #1a6db5;
+}
+
+.btn.secondary:hover {
+  background: #f0f6fc;
+}
+
+.btn.small {
+  font-size: 11px;
+  padding: 4px 10px;
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn.add {
+  background: white;
+  color: #5a8a1a;
+  border: 1px solid #7fa324;
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.btn.add:hover {
+  background: #f0f5e0;
+}
+
+/* ------------------ Footer nav ------------------ */
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding: 14px 0 32px 0;
+  border-top: 1px solid #d8d8d8;
+}
+
+/* ------------------ Errors / notices ------------------ */
+.error-banner {
+  background: #fde8e8;
+  border: 1px solid #c54040;
+  color: #8b1a1a;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-size: 12px;
+}
+
+.error-banner ul {
+  margin: 6px 0 0 18px;
+  padding: 0;
+}
+
+.hint-banner {
+  background: #f4f7e8;
+  border: 1px solid #b5cc6a;
+  color: #4a5e1f;
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  font-size: 12px;
+}
+
+.grey-hint {
+  font-size: 11px;
+  color: #888;
+  font-style: italic;
+  padding: 6px 14px;
+  background: #f6f6f6;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.field-error {
+  color: #b03030;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+input.has-error,
+select.has-error,
+textarea.has-error {
+  border-color: #c54040;
+  background: #fff5f5;
+}
+
+/* ------------------ Tables ------------------ */
+.elster-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 0;
+}
+
+.elster-table th {
+  background: #eef0f2;
+  text-align: left;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: bold;
+  border-bottom: 1px solid #d0d2d4;
+}
+
+.elster-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.elster-table .empty {
+  color: #888;
+  font-style: italic;
+  padding: 14px;
+  text-align: center;
+}
+
+.table-actions {
+  padding: 8px 12px;
+  background: #f7f8f9;
+  border-top: 1px solid #e0e2e4;
+}
+
+/* ------------------ Char counter ------------------ */
+.char-counter {
+  font-size: 11px;
+  color: #777;
+  margin-top: 2px;
+}
+
+/* ------------------ Spinner overlay ------------------ */
+.spinner-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #333;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #d0d0d0;
+  border-top-color: #5a8a1a;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ------------------ Landing ------------------ */
+.landing {
+  flex: 1;
+  background: #fafafa;
+  padding: 60px 80px;
+}
+
+.landing h1 {
+  font-family: Arial, sans-serif;
+  font-weight: normal;
+  font-size: 28px;
+  color: #222;
+  margin: 0 0 4px 0;
+}
+
+.landing .lead {
+  color: #555;
+  font-size: 13px;
+  margin-bottom: 32px;
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+.landing .start-card {
+  background: white;
+  border: 1px solid #d8d8d8;
+  padding: 24px;
+  max-width: 720px;
+}
+
+.landing .start-card h2 {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0 0 6px 0;
+  border-bottom: 2px solid #7fa324;
+  padding-bottom: 4px;
+  color: #222;
+}
+
+.landing .start-card p {
+  font-size: 12px;
+  color: #444;
+  margin: 8px 0 16px 0;
+  line-height: 1.6;
+}
+
+/* ------------------ Modal ------------------ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(40, 40, 40, 0.4);
+  z-index: 500;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.modal {
+  background: white;
+  width: 720px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 80px);
+  overflow: auto;
+  border: 1px solid #888;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  padding: 12px 16px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ccc;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.modal-body {
+  padding: 16px;
+}
+
+.modal-footer {
+  padding: 12px 16px;
+  background: #f7f8f9;
+  border-top: 1px solid #d8d8d8;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ------------------ Review / Summary ------------------ */
+.review-section {
+  background: white;
+  border: 1px solid #d8d8d8;
+  margin-bottom: 14px;
+}
+
+.review-section h3 {
+  margin: 0;
+  padding: 8px 12px;
+  background: #f0f0f0;
+  border-bottom: 2px solid #7fa324;
+  font-size: 13px;
+}
+
+.review-section dl {
+  margin: 0;
+  padding: 8px 12px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 4px 16px;
+  font-size: 12px;
+}
+
+.review-section dt {
+  color: #666;
+}
+
+.review-section dd {
+  color: #222;
+  margin: 0;
+}
+
+.review-section .empty-note {
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #888;
+  font-style: italic;
+}
+
+/* ------------------ Versandbestaetigung ------------------ */
+.versand {
+  background: white;
+  border: 1px solid #7fa324;
+  padding: 24px;
+  max-width: 720px;
+  margin-top: 16px;
+}
+
+.versand .check-icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background: #5a8a1a;
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 22px;
+  font-weight: bold;
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+.versand h2 {
+  font-size: 18px;
+  margin: 0 0 16px 0;
+  color: #222;
+}
+
+.versand dl {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 8px 12px;
+  font-size: 12px;
+  margin: 0;
+}
+
+.versand dt { color: #555; }
+.versand dd { margin: 0; color: #222; }
+
+.versand .ticket {
+  font-family: "Courier New", monospace;
+  background: #f4f7e8;
+  padding: 6px 10px;
+  border: 1px solid #b5cc6a;
+  display: inline-block;
+  margin-top: 4px;
+  word-break: break-all;
+}
+
+/* ------------------ Wall of legalese ------------------ */
+.legalese {
+  background: #f7f7f7;
+  border: 1px solid #d8d8d8;
+  padding: 12px 14px;
+  font-size: 11px;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+/* ------------------ Upload ------------------ */
+.upload-area {
+  border: 2px dashed #b0b0b0;
+  background: #f7f7f7;
+  padding: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 14px;
+}
+
+.upload-area input[type="file"] {
+  font-size: 12px;
+}
+
+.attachments-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+}
+
+.attachments-list li {
+  padding: 6px 10px;
+  background: #eef0f2;
+  border-bottom: 1px solid #e0e2e4;
+}
+
+/* ------------------ Address sub-block ------------------ */
+.addr-block {
+  padding: 10px 14px;
+  background: #f7f8f9;
+  border-top: 1px dashed #d8d8d8;
+}
+
+.addr-block h4 {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  font-weight: bold;
+  color: #444;
+}
+
+/* ------------------ Two-column table for Vorauszahlungen ------------------ */
+.vorauszahlung-table {
+  width: 100%;
+  font-size: 12px;
+  border-collapse: collapse;
+}
+
+.vorauszahlung-table th,
+.vorauszahlung-table td {
+  padding: 8px 10px;
+  border: 1px solid #d8d8d8;
+  text-align: left;
+}
+
+.vorauszahlung-table th {
+  background: #eef0f2;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.vorauszahlung-table input {
+  width: 140px;
+}
+
+/* Small text */
+.subtle {
+  color: #888;
+  font-size: 11px;
+}
+
+/* Number-only group */
+.inline-fields {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.inline-fields label {
+  font-size: 11px;
+  color: #555;
+}
